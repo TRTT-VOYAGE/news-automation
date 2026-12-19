@@ -83,7 +83,8 @@ if feed.entries:
                 "title": original_title,
                 "content": html_content
             }
-            requests.post(blog_url, headers=headers, json=blog_data)
+            blog_response = requests.post(blog_url, headers=headers, json=blog_data, timeout=30)
+            blog_response.raise_for_status()
             print("ব্লগে Yahoo স্টাইলে পোস্ট সফল হয়েছে!")
 
     except Exception as e:
