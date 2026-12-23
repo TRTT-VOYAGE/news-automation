@@ -19,6 +19,10 @@ Supports repository research, planning, documentation, implementation assistance
 
 A Python news-content automation prototype that reads an RSS item, requests a Bengali editorial rewrite from Google Gemini, and can submit the resulting draft to a Facebook Page and/or Blogger when the required environment variables are present.
 
+## DIAMOND KING ENGINE Mother Record
+
+This repository's canonical portfolio integration record documents its source-backed scope, external-service boundaries, safety gaps, dependencies, verification status and Owner review requirements: [DIAMOND-KING-ENGINE-MOTHER-RECORD.md](docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md).
+
 ## Current implementation
 
 Source inspection of `main.py` found these implemented code paths:
