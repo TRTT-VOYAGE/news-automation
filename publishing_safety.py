@@ -10,7 +10,13 @@ def validate_source_url(value: str) -> str:
         raise ValueError("Source URL must be a string.")
 
     candidate = value.strip()
-    parsed = urlsplit(candidate)
+    try:
+        parsed = urlsplit(candidate)
+        # Accessing .port forces urllib to reject malformed and out-of-range ports.
+        _ = parsed.port
+    except ValueError as exc:
+        raise ValueError("Source URL must be a valid absolute HTTP(S) URL without credentials.") from exc
+
     if (
         parsed.scheme.lower() not in {"http", "https"}
         or not parsed.hostname
