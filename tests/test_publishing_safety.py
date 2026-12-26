@@ -14,6 +14,12 @@ class PublishingSafetyTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_source_url(value)
 
+    def test_source_url_rejects_malformed_ports_and_authorities(self):
+        for value in ("https://example.com:not-a-port/story", "https://example.com:99999/story", "https://[::1/story"):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    validate_source_url(value)
+
     def test_source_url_rejects_embedded_credentials(self):
         with self.assertRaises(ValueError):
             validate_source_url("https://user:password@example.com/story")
