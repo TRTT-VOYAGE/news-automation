@@ -40,6 +40,7 @@ Set credentials only in an approved local environment or GitHub Actions secrets.
 
 | Variable | Purpose |
 |---|---|
+| `PUBLISH_APPROVED` | Explicit opt-in; must be exactly `true` after Owner approval. Unset or any other value stops before RSS, Gemini, Facebook, or Blogger access. |
 | `GEMINI_API_KEY` | Google Gemini API access |
 | `FB_PAGE_ID` | Facebook Page identifier |
 | `FB_ACCESS_TOKEN` | Facebook Page access token |
@@ -47,6 +48,8 @@ Set credentials only in an approved local environment or GitHub Actions secrets.
 | `BLOGGER_ACCESS_TOKEN` | Blogger API access token |
 
 The RSS feed URL and selected Gemini model are currently hard-coded in `main.py`; they are not yet configurable through environment variables.
+
+Publishing is fail-closed: `main.py` exits before importing provider SDKs or making network requests unless `PUBLISH_APPROVED` is exactly `true`. The existing scheduled GitHub Actions workflow does not set this variable, so it remains disabled by default. Set it only after the Owner has approved the publishing process; this flag is an operational gate, not a substitute for human editorial review of each article.
 
 ## Dependencies and run
 
