@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 def publication_is_approved(value: str | None) -> bool:
     """Require an explicit true opt-in before any publishing workflow starts."""
-    return isinstance(value, str) and value.strip().lower() == "true"
+    return isinstance(value, str) and value.lower() == "true"
 
 
 def validate_source_url(value: str) -> str:
