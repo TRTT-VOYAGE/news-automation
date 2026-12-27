@@ -1,6 +1,6 @@
 import unittest
 
-from publishing_safety import render_blogger_content, validate_source_url
+from publishing_safety import publication_is_approved, render_blogger_content, validate_source_url
 
 
 class PublishingSafetyTests(unittest.TestCase):
