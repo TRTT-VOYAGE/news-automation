@@ -38,6 +38,13 @@ class PublishingSafetyTests(unittest.TestCase):
         self.assertIn('href="https://example.com/?a=1&amp;b=2"', rendered)
         self.assertIn('rel="noopener noreferrer"', rendered)
 
+    def test_only_explicit_true_enables_publishing(self):
+        for value in (None, "", "false", "0", "yes", " true "):
+            with self.subTest(value=value):
+                self.assertFalse(publication_is_approved(value))
+        self.assertTrue(publication_is_approved("true"))
+        self.assertTrue(publication_is_approved("TRUE"))
+
     def test_missing_approval_exits_before_provider_imports_or_network(self):
         env = {key: value for key, value in os.environ.items() if key != "PUBLISH_APPROVED"}
         result = subprocess.run(
