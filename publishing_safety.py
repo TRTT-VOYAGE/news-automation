@@ -4,6 +4,11 @@ import html
 from urllib.parse import urlsplit
 
 
+def publication_is_approved(value: str | None) -> bool:
+    """Require an explicit true opt-in before any publishing workflow starts."""
+    return isinstance(value, str) and value.strip().lower() == "true"
+
+
 def validate_source_url(value: str) -> str:
     """Accept only absolute HTTP(S) source links without embedded credentials."""
     if not isinstance(value, str):
